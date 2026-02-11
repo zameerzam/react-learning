@@ -1,0 +1,63 @@
+# 1-Hour React 19 Learning Session Plan
+
+**Goal**: Gain a practical understanding of React 19's new features and core hooks by exploring the "React 19 Hooks Showcase" project.
+
+**Prerequisites**:
+- The "React 19 Hooks Showcase" app running locally (`npm run dev`).
+- VS Code open to the project folder.
+
+---
+
+## 🕒 Agenda Breakdown
+
+### 1. Introduction & Setup (5 mins)
+- **Goal**: Verify environment and understand the full picture.
+- **Activity**:
+    - Open [src/App.tsx](file:///Users/zameer/Projects/react-learning/src/App.tsx) to see the routing/tab structure.
+    - Click through the 4 tabs (Basic, Performance, Forms, Advanced) in the browser to see the demos in action.
+    - **Key Concept**: React 19 is fully compatible with existing code; new features are opt-in.
+
+### 2. Back to Basics (15 mins)
+- **Goal**: Refresh core hooks and see React 19 syntax updates.
+- **Focus**: `src/components/basic/`
+- **Topics**:
+    - **Context**: Open `ContextDemo.tsx`. Discuss `use(Context)` vs `useContext`. Note how `use` works inside `if` statements.
+    - **Refs**: Open `RefDemo.tsx`. Show how `ref` is passed as a simple prop (No `forwardRef`!).
+    - **State/Reducer**: Briefly check `ReducerDemo.tsx` as a refresher.
+- **Docs**: `docs/basic/use.md`, `docs/basic/useRef.md`.
+
+### 3. Modern Form Handling (10 mins)
+- **Goal**: Learn the new primitives for async forms (replacing `onSubmit` handlers).
+- **Focus**: `src/components/forms/`
+- **Topics**:
+    - **Actions**: Open `FormDemo.tsx`. Explain `useActionState`.
+    - **Pending UI**: Show `SubmitButton` usage of `useFormStatus`. Emphasize that it *must* be inside the `<form>` boundary.
+- **Try it**: Edit `updateNameAction` to throw an error and see how the UI handles it automatically.
+- **Docs**: `docs/forms/useActionState.md`.
+
+### 4. Performance Optimization (10 mins)
+- **Goal**: Understand how to keep apps fast using caching.
+- **Focus**: `src/components/performance/`
+- **Topics**:
+    - **Caching**: Open `MemoCallbackDemo.tsx`. Discuss when to use `useMemo` (values) vs `useCallback` (functions).
+    - **Concurrent Rendering**: Briefly mention `useTransition` (covered next) as the modern alternative to debouncing.
+- **Docs**: `docs/performance/useMemo.md`.
+
+### 5. Advanced & Concurrent Features (15 mins)
+- **Goal**: Master "UI Optimism" and Suspense.
+- **Focus**: `src/components/advanced/`
+- **Topics**:
+    - **Optimistic UI**: Open `OptimisticDemo.tsx`. See how the message appears *instantly*. Discuss the `useOptimistic` hook signature.
+    - **Data Fetching**: Open `SuspenseDemo.tsx`. Show `use(Promise)` and how `<Suspense>` handles the loading state.
+    - **Transitions**: Open `ConcurrencyDemo.tsx` to see `useTransition` keeping the input responsive.
+- **Docs**: `docs/advanced/useOptimistic.md`, `docs/advanced/usePromise.md`.
+
+### 6. Wrap Up & Next Steps (5 mins)
+- **Review**: Quickly recap the 3 biggest shifts: `use` API, Server Actions/Form Hooks, and Optimistic UI.
+- **Challenge**: Try building a small "Todo List" later using `useActionState` and `useOptimistic` combined!
+
+---
+
+## 💡 Teaching Tips
+- **Interactive**: Change code during the session! (e.g., remove `useTransition` and see the UI freeze).
+- **Docs**: Keep the `docs/` folder open on the side for syntax reference.
